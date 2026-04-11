@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="FinlayDynaMusic/FinlayDynaMusic.vcxproj" />
+  <Project Path="FinlayDynaMusic/FinlayDynaMusic.vcxproj" Id="3fb1fe49-5fea-4d86-9974-e8240afb25da" />
 </Solution>

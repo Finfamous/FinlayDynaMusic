@@ -59,6 +59,8 @@ MusicalTime MusicClock::GetMusicalTime() const
 
 	MT.Bar = WholeBeats / M_BeatsPerBar;  // Calculate current bar (integer division)
 	MT.Beat = WholeBeats % M_BeatsPerBar; // Calculate current beat within the bar
+
+	return MT;
 }
 
 //Quantisation
