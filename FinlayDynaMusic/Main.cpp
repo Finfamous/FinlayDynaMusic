@@ -1,10 +1,13 @@
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
-
 #include <iostream>
 #include "MusicClock.h"
+#include "Scheduler.h"
+
+
 
 MusicClock MyClock;
+Scheduler MyScheduler;
 
 void Data_Callback(ma_device* device, void* output, const void* input, ma_uint32 FrameCount)
 {
@@ -20,6 +23,7 @@ void Data_Callback(ma_device* device, void* output, const void* input, ma_uint32
 
 	//Advance time
 	Clock->Advance(FrameCount);
+	MyScheduler.Process(Clock->GetCurrentSample());
 
 	uint64_t newSample = Clock->GetCurrentSample();
 
@@ -49,11 +53,19 @@ int main()
 		return -1;
 	}
 
+	//Test the beat event scheduler
+	uint64_t nextBeat = MyClock.GetNextBeatSample();
+
+	MyScheduler.Schedule(nextBeat, []() {
+		printf("Scheduled Beat Triggered!\n");
+		});
+
 	ma_device_start(&Device);
 
 	std::cout << "Running";
 	std::cin.get();
 
 	ma_device_uninit(&Device);
+
 	return 0;
 }

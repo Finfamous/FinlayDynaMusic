@@ -129,10 +129,12 @@
   <ItemGroup>
     <ClInclude Include="miniaudio.h" />
     <ClInclude Include="MusicClock.h" />
+    <ClInclude Include="Scheduler.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="MusicClock.cpp" />
+    <ClCompile Include="Scheduler.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

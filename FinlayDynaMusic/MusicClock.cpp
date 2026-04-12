@@ -11,7 +11,7 @@ void MusicClock::SetBPM(double BPM)
 	M_BPM = BPM;
 }
 
-void MusicClock::SetTimeSignature(int BeatsPerBar)
+void MusicClock::SetTimeSignature(int BeatsPerBar) 
 {
 	M_BeatsPerBar = BeatsPerBar;
 }
